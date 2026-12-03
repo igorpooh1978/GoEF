@@ -1754,6 +1754,126 @@
       "status": "SPECIFIED"
     },
     {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S01",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S02",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S03",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S04",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S05",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S06",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S07",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-APPLY-001",
+      "scenarioId": "TX-PG-APPLY-001-S08",
+      "spec": "specs/features/transactions/portal-billing-apply.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/44"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+      "status": "SPECIFIED"
+    },
+    {
       "featureId": "TX-PG-NATIVE-001",
       "scenarioId": "TX-PG-NATIVE-001-S01",
       "spec": "specs/features/transactions/tx-pg-native-001.feature",

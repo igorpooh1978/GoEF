@@ -66,6 +66,18 @@ If the caller already opened a `pgx.Tx`, pass it to `postgres.NewExternal(native
 
 The fixture covers direct connections to PostgreSQL 18.7 with pgx v5.13.0 in Exec query mode. PgBouncer pooling modes and connection budgets require separate measurements. [Executable fixture](../../providers/postgres/transaction_integration_test.go) · [Evidence and command](../evidence/W005/POSTGRES_NATIVE_TRANSACTIONS.md) · [Issue #37](https://github.com/igorpooh1978/GoEF/issues/37)
 
+### Verify concurrent billing settlement
+
+Keep the team, payment and subscription locks on the transaction returned by `postgres.BeginTx`. The billing fixture uses `Tx.Scan` for `FOR UPDATE OF`, `FetchTx` for the tariff, `Tx.ReadTransaction` for notification targets, and `Tx.Exec` for the settlement writes. The payment's applied marker is checked after locking the payment. The outbox insert separately uses the unique destination and dedupe key.
+
+Run the fixture with Go 1.27.4 and Docker. It creates a disposable PostgreSQL 16.15 database and verifies committed state from another connection.
+
+```powershell
+python -B providers/postgres/testdata/portal_postgres.py --run '^(TestPortalBillingApply|TestBillingApplyNativeCharacterization)$' --count 5
+```
+
+[Executable transaction](../../providers/postgres/billing_apply_workflow_test.go) · [Scenarios and results](../evidence/W005/POSTGRES_BILLING_APPLY.md)
+
 ## Use savepoints inside a transaction
 
 Call `tx.Savepoint(ctx, dialect)` on an owned transaction or `external.Savepoint(ctx, dialect)` on an external coordinator. Supply the dialect for the actual driver and database. The package generates point names. Rolling back to a live point reverts transactional writes made after it, keeps that point available and invalidates younger handles. Release the innermost live point when it is no longer needed. A release keeps the writes pending in the enclosing transaction. A retired handle, or an attempt to release an older point first, returns an error matching `goeferr.ErrInvalidState`.
