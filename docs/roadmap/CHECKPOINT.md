@@ -22,6 +22,10 @@ The review follow-up restores read-only builds of the conformance module and cov
 
 [Issue #44](https://github.com/igorpooh1978/GoEF/issues/44) verifies portal billing Apply replay, row locks, deduplication and rollback on PostgreSQL 16.15. [Scenarios and evidence](../evidence/W005/POSTGRES_BILLING_APPLY.md)
 
+## Billing refunds on PostgreSQL
+
+[Issue #46](https://github.com/igorpooh1978/GoEF/issues/46) verifies Refund and ApplyRefund together with subscription duration, duplicate audit prevention and rollback on PostgreSQL 16.15. [Scenarios and evidence](../evidence/W005/POSTGRES_BILLING_REFUND.md)
+
 ## Published baseline and wave handoff
 
 | Issue | Handoff |

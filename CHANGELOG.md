@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Verify refund replay, concurrent settlement, credited duration reduction and refund audit deduplication on PostgreSQL 16.15 ([#46](https://github.com/igorpooh1978/GoEF/issues/46)).
 - Verify concurrent billing settlement, row lock order, audit and outbox deduplication, and outbox failure recovery on PostgreSQL 16.15 ([#44](https://github.com/igorpooh1978/GoEF/issues/44)).
 - Add typed left joins, coalesce projections and canonical UUID keyset paging across all four providers for payment and expired checkout queries ([#42](https://github.com/igorpooh1978/GoEF/issues/42)).
 - Add typed filters, ordering, inner joins, list materialization and transaction-bound reads on all four providers, with UUID and JSON mappings ([#40](https://github.com/igorpooh1978/GoEF/issues/40)).

@@ -5040,6 +5040,84 @@
         "docs/user/TRANSACTIONS.md"
       ],
       "evidence": null
+    },
+    {
+      "id": "TX-PG-REFUND-001",
+      "family": "transactions",
+      "origin": "GOEF_EXTENSION",
+      "scope": "SPECIALIZED",
+      "upstream": [],
+      "contract": "Verify synchronous and callback billing refunds, concurrent locking, credited period reduction, deduplicated audit and rollback in the portal refund workflows.",
+      "goApi": {
+        "status": "IMPLEMENTED",
+        "description": "Reuse postgres.BeginTx, Tx.Scan, Tx.ReadTransaction and Tx.Exec within one native pgx transaction."
+      },
+      "wave": "W005",
+      "issues": [
+        46
+      ],
+      "dependencies": [
+        "TX-PG-NATIVE-001",
+        "TX-PG-APPLY-001"
+      ],
+      "providers": {
+        "postgres": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.15"
+          ],
+          "driverVersions": [
+            "pgx v5.13.0"
+          ],
+          "reason": "The linked evidence covers the scoped PostgreSQL workflow. The integrated release gate has separate evidence.",
+          "evidence": null
+        },
+        "sqlite": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "This workflow fixture targets the portal's PostgreSQL schema and row-lock SQL.",
+          "evidence": null
+        },
+        "sqlserver": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "This workflow fixture targets the portal's PostgreSQL schema and row-lock SQL.",
+          "evidence": null
+        },
+        "mysql": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "This workflow fixture targets the portal's PostgreSQL schema and row-lock SQL.",
+          "evidence": null
+        }
+      },
+      "scenarios": [
+        "TX-PG-REFUND-001-S01",
+        "TX-PG-REFUND-001-S02",
+        "TX-PG-REFUND-001-S03",
+        "TX-PG-REFUND-001-S04",
+        "TX-PG-REFUND-001-S05"
+      ],
+      "tests": [
+        "providers/postgres/billing_refund_workflow_test.go#TestPortalBillingRefund"
+      ],
+      "status": "PARTIAL",
+      "deviations": [
+        "The fixture issues ordered GoEF statements and uses an in-process sender. The portal uses pgx.Batch and a provider API."
+      ],
+      "adr": null,
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "evidence": null
     }
   ]
 }

@@ -78,6 +78,16 @@ python -B providers/postgres/testdata/portal_postgres.py --run '^(TestPortalBill
 
 [Executable transaction](../../providers/postgres/billing_apply_workflow_test.go) · [Scenarios and results](../evidence/W005/POSTGRES_BILLING_APPLY.md)
 
+### Verify a billing refund
+
+The refund fixture uses `Tx.Scan` to lock the team, payment and subscription, `Tx.ReadTransaction` to resolve a historical renewal, and `Tx.Exec` to record the refund, shorten the subscription and write the audit. After obtaining the payment lock, the caller checks the refund marker before attempting those writes. Keep the sender and database outcomes distinct when applying this pattern. The tests use an in-process sender and verify the outcome from a separate PostgreSQL session.
+
+```powershell
+python -B providers/postgres/testdata/portal_postgres.py --run '^(TestPortalBillingRefund|TestBillingRefundNativeCharacterization)$' --count 5
+```
+
+[Executable transaction](../../providers/postgres/billing_refund_workflow_test.go) | [Scenarios and results](../evidence/W005/POSTGRES_BILLING_REFUND.md)
+
 ## Use savepoints inside a transaction
 
 Call `tx.Savepoint(ctx, dialect)` on an owned transaction or `external.Savepoint(ctx, dialect)` on an external coordinator. Supply the dialect for the actual driver and database. The package generates point names. Rolling back to a live point reverts transactional writes made after it, keeps that point available and invalidates younger handles. Release the innermost live point when it is no longer needed. A release keeps the writes pending in the enclosing transaction. A retired handle, or an attempt to release an older point first, returns an error matching `goeferr.ErrInvalidState`.
