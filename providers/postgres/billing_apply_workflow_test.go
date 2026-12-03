@@ -117,11 +117,9 @@ func runBillingApply(ctx context.Context, f billingApplyFixture, snapshot billin
 	if err != nil {
 		return err
 	}
-	var subscription billingApplySubscription
-	err = tx.Scan(ctx, billingApplySubscriptionLock, []any{payment.TeamID},
-		&subscription.id, &subscription.status, &subscription.until, &subscription.pack)
+	subscription, err := lockBillingSubscription(ctx, tx, payment.TeamID)
 	if err != nil {
-		return fmt.Errorf("lock subscription: %w", err)
+		return err
 	}
 	from := subscription.until
 	if now.After(from) {
@@ -144,13 +142,17 @@ func runBillingApply(ctx context.Context, f billingApplyFixture, snapshot billin
 }
 
 func lockBillingApplyPayment(ctx context.Context, tx *transaction.Tx, providerID string) (billingPaymentSnapshot, error) {
+	return lockBillingPayment(ctx, tx, billingApplyTeamLock, billingApplyPaymentLock, providerID)
+}
+
+func lockBillingPayment(ctx context.Context, tx *transaction.Tx, teamSQL, paymentSQL string, key any) (billingPaymentSnapshot, error) {
 	var payment billingPaymentSnapshot
 	var locked int
-	args := []any{providerID}
-	if err := tx.Scan(ctx, billingApplyTeamLock, args, &locked); err != nil {
+	args := []any{key}
+	if err := tx.Scan(ctx, teamSQL, args, &locked); err != nil {
 		return payment, fmt.Errorf("lock team: %w", err)
 	}
-	err := tx.Scan(ctx, billingApplyPaymentLock, args, &payment.ID, &payment.TeamID, &payment.ActorID,
+	err := tx.Scan(ctx, paymentSQL, args, &payment.ID, &payment.TeamID, &payment.ActorID,
 		&payment.TariffCode, &payment.TariffTitle, &payment.TeamName, &payment.ProviderID, &payment.Status,
 		&payment.Currency, &payment.AmountMinor, &payment.PeriodMonths, &payment.ConfirmationURL, &payment.RRN,
 		&payment.CreatedAt, &payment.AppliedAt, &payment.RefundedAt, &payment.AppliedPeriodFrom, &payment.AppliedPeriodTo)
@@ -158,6 +160,15 @@ func lockBillingApplyPayment(ctx context.Context, tx *transaction.Tx, providerID
 		return payment, fmt.Errorf("lock payment: %w", err)
 	}
 	return payment, nil
+}
+
+func lockBillingSubscription(ctx context.Context, tx *transaction.Tx, team model.UUID) (billingApplySubscription, error) {
+	var subscription billingApplySubscription
+	if err := tx.Scan(ctx, billingApplySubscriptionLock, []any{team},
+		&subscription.id, &subscription.status, &subscription.until, &subscription.pack); err != nil {
+		return subscription, fmt.Errorf("lock subscription: %w", err)
+	}
+	return subscription, nil
 }
 
 func readBillingApplyTariff(ctx context.Context, tx *transaction.Tx, compiler postgres.Compiler, code string) (billingApplyTariff, error) {

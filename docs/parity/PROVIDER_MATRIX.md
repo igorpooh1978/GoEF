@@ -25,6 +25,8 @@ The relational billing fixture compares a shared GoEF query with each native dri
 
 The payment lookup and expired checkout suites check left-join null extension, coalesce, SQL comparisons and canonical UUID pagination on all four adapters. The PostgreSQL 16.15 fixture also runs EF Core/Npgsql and direct pgx over the same seed. [Billing query evidence](../evidence/W008/BILLING_PAYMENT_QUERIES.md)
 
+The PostgreSQL 16.15 billing transaction fixtures use native pgx v5.13.0 to check replay, blocking sessions, deduplication and committed results. Refund cases include duration arithmetic for explicit and historical credits, and inject a late audit error to verify rollback. [Apply evidence](../evidence/W005/POSTGRES_BILLING_APPLY.md) | [Refund evidence](../evidence/W005/POSTGRES_BILLING_REFUND.md)
+
 ## Acceptance per version
 
 | Suite | Required proof | W000 execution |

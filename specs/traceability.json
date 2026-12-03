@@ -1964,6 +1964,81 @@
       "status": "SPECIFIED"
     },
     {
+      "featureId": "TX-PG-REFUND-001",
+      "scenarioId": "TX-PG-REFUND-001-S01",
+      "spec": "specs/features/transactions/portal-billing-refund.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/46"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_refund_workflow_test.go#TestPortalBillingRefund",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-REFUND-001",
+      "scenarioId": "TX-PG-REFUND-001-S02",
+      "spec": "specs/features/transactions/portal-billing-refund.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/46"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_refund_workflow_test.go#TestPortalBillingRefund",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-REFUND-001",
+      "scenarioId": "TX-PG-REFUND-001-S03",
+      "spec": "specs/features/transactions/portal-billing-refund.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/46"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_refund_workflow_test.go#TestPortalBillingRefund",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-REFUND-001",
+      "scenarioId": "TX-PG-REFUND-001-S04",
+      "spec": "specs/features/transactions/portal-billing-refund.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/46"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_refund_workflow_test.go#TestPortalBillingRefund",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "TX-PG-REFUND-001",
+      "scenarioId": "TX-PG-REFUND-001-S05",
+      "spec": "specs/features/transactions/portal-billing-refund.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/46"
+      ],
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "test": "providers/postgres/billing_refund_workflow_test.go#TestPortalBillingRefund",
+      "evidence": "docs/evidence/W005/POSTGRES_BILLING_REFUND.md",
+      "status": "SPECIFIED"
+    },
+    {
       "featureId": "TX-RETRY-001",
       "scenarioId": "TX-RETRY-001-S01",
       "spec": "specs/features/transactions/tx-retry-001.feature",
