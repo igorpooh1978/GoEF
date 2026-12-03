@@ -14,6 +14,10 @@ The review follow-up restores read-only builds of the conformance module and cov
 
 [Issue #40](https://github.com/igorpooh1978/GoEF/issues/40) adds typed relational reads on the four bundled providers and reads on existing transactions. See the [query guide](../user/RELATIONAL_BILLING.md) and [engine-level evidence](../evidence/W008/RELATIONAL_BILLING.md) for the scoped results and remaining acceptance gates.
 
+## Payment lookup and checkout pagination
+
+[Issue #42](https://github.com/igorpooh1978/GoEF/issues/42) extends the query plan for payments and expired trial checkouts across the four bundled providers. [Query guide](../user/BILLING_PAYMENT_QUERIES.md) | [Acceptance evidence](../evidence/W008/BILLING_PAYMENT_QUERIES.md)
+
 ## Published baseline and wave handoff
 
 | Issue | Handoff |

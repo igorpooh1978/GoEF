@@ -58,6 +58,16 @@ python -B test/conformance/lab/driver_run.py sqlserver --relational-query --acce
 
 The report's relational_query entries require all three [portable scenarios](../../../specs/features/linq/relational-query.feature) to pass with the selected engine identity and fixture cleanup.
 
+Run the payment lookup and expired checkout page fixtures against all four providers.
+
+```sh
+python -B test/conformance/lab/driver_run.py postgres --profile postgres-16.15 --billing-queries
+python -B test/conformance/lab/driver_run.py sqlite mysql --billing-queries
+python -B test/conformance/lab/driver_run.py sqlserver --billing-queries --accept-sqlserver-eula
+```
+
+The report's billing_queries entries verify both [portable billing scenarios](../../../specs/features/linq/billing-queries.feature) against direct queries. The SQL Server control also checks that the fixture's native uniqueidentifier order differs from its canonical order.
+
 Add `--owned-tx` to the local CI command to exercise the public owned transaction API on every selected profile. With one connection slot, the fixture traces the physical session, waits for a competing acquisition, reuses the session after both commit and rollback, and verifies committed rows on a separate physical connection. Both Python launchers accept `--owned-tx`. [Transaction scenario](../../../specs/features/transactions/tx-own-001.feature) · [Issue #2](https://github.com/igorpooh1978/GoEF/issues/2)
 
 Add `--savepoint-tx` to exercise managed savepoints and external ownership on each selected profile. The two scenario results confirm nested rollback and release, and detached participants leaving the native transaction and connection with their caller. Both Python launchers accept `--savepoint-tx`. [Savepoint scenarios](../../../specs/features/transactions/tx-savepoint-001.feature) · [Issue #2](https://github.com/igorpooh1978/GoEF/issues/2)

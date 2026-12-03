@@ -45,7 +45,7 @@ func (s Selection[Result]) FetchSessionNeutral(ctx context.Context, backend prov
 }
 
 func (s Selection[Result]) fetch(ctx context.Context, backend provider.Backend, sessionNeutral bool) (Result, bool, error) {
-	s.command.SQL = s.singleSQL
+	s.command.SQL, s.args = s.singleSQL, s.singleArgs
 	return s.single(func(consume func(provider.Rows) error) error {
 		return s.read(ctx, backend, sessionNeutral, consume)
 	})
@@ -67,7 +67,7 @@ func (s Selection[Result]) ListTx(ctx context.Context, tx provider.TransactionRe
 
 // FetchTx runs Fetch on the supplied transaction. The caller owns completion.
 func (s Selection[Result]) FetchTx(ctx context.Context, tx provider.TransactionReader) (Result, bool, error) {
-	s.command.SQL = s.singleSQL
+	s.command.SQL, s.args = s.singleSQL, s.singleArgs
 	return s.single(func(consume func(provider.Rows) error) error {
 		return s.readTx(ctx, tx, consume)
 	})

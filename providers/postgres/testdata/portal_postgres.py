@@ -11,7 +11,7 @@ IMAGE = "postgres:16.15-alpine"
 USER = "goef_portal_test"
 
 
-def run_fixture(pattern, count, race):
+def run_fixture(pattern, count, race, ef_dll):
     workdir = Path(__file__).resolve().parents[1]
     password = secrets.token_hex(24)
     marker = secrets.token_hex(16)
@@ -51,6 +51,8 @@ def run_fixture(pattern, count, race):
             "PGUSER": USER, "PGPASSWORD": password, "PGDATABASE": USER, "PGSSLMODE": "disable",
             "GOEF_PORTAL_PG_FIXTURE": marker,
         })
+        if ef_dll is not None:
+            go_env["GOEF_BILLING_EF_DLL"] = str(ef_dll)
         version = subprocess.check_output(["go", "version"], cwd=workdir, env=go_env, text=True, timeout=30)
         if not version.startswith("go version go1.27.4 "):
             raise RuntimeError("the fixture requires Go 1.27.4")
@@ -69,11 +71,15 @@ def main():
     parser.add_argument("--run", default="^TestPortalPostgres")
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--race", action="store_true")
+    parser.add_argument("--ef-dll", type=Path, help="prebuilt EF billing comparison DLL")
     options = parser.parse_args()
     if options.count < 1:
         parser.error("--count must be positive")
     try:
-        return run_fixture(options.run, options.count, options.race)
+        ef_dll = options.ef_dll.resolve(strict=True) if options.ef_dll is not None else None
+        if ef_dll is not None and (not ef_dll.is_file() or ef_dll.suffix.lower() != ".dll"):
+            parser.error("--ef-dll must name a built .NET DLL")
+        return run_fixture(options.run, options.count, options.race, ef_dll)
     except (OSError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"Portal PostgreSQL fixture failed ({type(error).__name__}).", file=sys.stderr)
         return 1

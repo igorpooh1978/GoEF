@@ -21,6 +21,11 @@ func (c *selectCompiler) CompileSelect(read queryable.SelectRead) (string, error
 	return c.sql, c.err
 }
 
+func (*selectCompiler) SelectFeatures() queryable.SelectFeatures {
+	return queryable.FeatureLeftJoin | queryable.FeatureCoalesce |
+		queryable.FeatureComparison | queryable.FeatureUUIDPagination
+}
+
 func newSelectCompiler() *selectCompiler { return &selectCompiler{compiler: *newCompiler()} }
 
 type selected struct{ Note label }

@@ -4770,6 +4770,195 @@
         "docs/evidence/W008/RELATIONAL_BILLING.md"
       ],
       "evidence": null
+    },
+    {
+      "id": "LINQ-BILLING-001",
+      "family": "query",
+      "origin": "GOEF_EXTENSION",
+      "scope": "PORTABLE",
+      "upstream": [
+        {
+          "lockId": "efcore",
+          "repository": "https://github.com/dotnet/efcore",
+          "tag": "v10.0.15",
+          "sha": "b34c0e9d7e768aa808ded44f19e7f871bea6869f",
+          "path": "src/EFCore.Relational/Query/RelationalQueryableMethodTranslatingExpressionVisitor.cs",
+          "symbol": "TranslateLeftJoin",
+          "testPath": "test/EFCore.Specification.Tests/Query/NorthwindJoinQueryTestBase.cs",
+          "testSymbol": "GroupJoin_DefaultIfEmpty",
+          "relation": "behavior"
+        }
+      ],
+      "contract": "Project payments with left joins and SQL COALESCE, and page overdue pending checkouts using canonical UUID order and a bound limit on four dialects.",
+      "goApi": {
+        "status": "IMPLEMENTED",
+        "description": "queryable.LeftJoin, CoalesceProject, NotEqual, LessThan and PageAfterUUID extend Select. Existing compilers may opt in using SelectFeatureCompiler."
+      },
+      "wave": "W008",
+      "issues": [
+        42
+      ],
+      "dependencies": [
+        "LINQ-REL-001"
+      ],
+      "providers": {
+        "postgres": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.15"
+          ],
+          "driverVersions": [
+            "pgx v5.13.0"
+          ],
+          "reason": "Scoped engine results are recorded in the issue evidence. General operator parity is tracked separately.",
+          "evidence": null
+        },
+        "sqlite": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "3.54.1"
+          ],
+          "driverVersions": [
+            "modernc.org/sqlite v1.63.0"
+          ],
+          "reason": "Scoped engine results are recorded in the issue evidence. General operator parity is tracked separately.",
+          "evidence": null
+        },
+        "sqlserver": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.0.4325.4"
+          ],
+          "driverVersions": [
+            "go-mssqldb v1.11.0"
+          ],
+          "reason": "Scoped engine results are recorded in the issue evidence. General operator parity is tracked separately.",
+          "evidence": null
+        },
+        "mysql": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "8.4.13.1"
+          ],
+          "driverVersions": [
+            "go-sql-driver/mysql v1.10.0"
+          ],
+          "reason": "Scoped engine results are recorded in the issue evidence. General operator parity is tracked separately.",
+          "evidence": null
+        }
+      },
+      "scenarios": [
+        "LINQ-BILLING-001-S01",
+        "LINQ-BILLING-001-S02"
+      ],
+      "tests": [
+        "test/conformance/driverlab/billing_queries_test.go#TestBillingQueries"
+      ],
+      "status": "PARTIAL",
+      "deviations": [
+        "A missing UUID cursor omits the predicate. GoEF uses SQL three-valued comparison semantics and explicit detached projections."
+      ],
+      "adr": null,
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "LINQ-BILLING-PG-001",
+      "family": "query",
+      "origin": "GOEF_EXTENSION",
+      "scope": "SPECIALIZED",
+      "upstream": [
+        {
+          "lockId": "efcore",
+          "repository": "https://github.com/dotnet/efcore",
+          "tag": "v10.0.15",
+          "sha": "b34c0e9d7e768aa808ded44f19e7f871bea6869f",
+          "path": "src/EFCore.Relational/Query/RelationalQueryableMethodTranslatingExpressionVisitor.cs",
+          "symbol": "TranslateLeftJoin",
+          "testPath": "test/EFCore.Specification.Tests/Query/NorthwindJoinQueryTestBase.cs",
+          "testSymbol": "GroupJoin_DefaultIfEmpty",
+          "relation": "behavior"
+        }
+      ],
+      "contract": "Compare complete projected payment and cursor page results from GoEF, EF Core/Npgsql and direct pgx on shared synthetic PostgreSQL 16.15 rows.",
+      "goApi": {
+        "status": "IMPLEMENTED",
+        "description": "queryable.LeftJoin, CoalesceProject, NotEqual, LessThan and PageAfterUUID extend Select. Existing compilers may opt in using SelectFeatureCompiler."
+      },
+      "wave": "W008",
+      "issues": [
+        42
+      ],
+      "dependencies": [
+        "LINQ-REL-001",
+        "LINQ-BILLING-001"
+      ],
+      "providers": {
+        "postgres": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.15"
+          ],
+          "driverVersions": [
+            "pgx v5.13.0"
+          ],
+          "reason": "Scoped engine results are recorded in the issue evidence. General operator parity is tracked separately.",
+          "evidence": null
+        },
+        "sqlite": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "The three-client pgx and Npgsql differential fixture targets PostgreSQL.",
+          "evidence": null
+        },
+        "sqlserver": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "The three-client pgx and Npgsql differential fixture targets PostgreSQL.",
+          "evidence": null
+        },
+        "mysql": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "The three-client pgx and Npgsql differential fixture targets PostgreSQL.",
+          "evidence": null
+        }
+      },
+      "scenarios": [
+        "LINQ-BILLING-PG-001-S01",
+        "LINQ-BILLING-PG-001-S02",
+        "LINQ-BILLING-PG-001-S03",
+        "LINQ-BILLING-PG-001-S04"
+      ],
+      "tests": [
+        "providers/postgres/billing_payment_integration_test.go#TestPaymentBillingPostgres"
+      ],
+      "status": "PARTIAL",
+      "deviations": [
+        "A missing UUID cursor omits the predicate. GoEF uses SQL three-valued comparison semantics and explicit detached projections."
+      ],
+      "adr": null,
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "evidence": null
     }
   ]
 }
