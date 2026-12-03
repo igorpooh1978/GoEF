@@ -41,6 +41,8 @@ func TestPortableValues(t *testing.T) {
 		{value: provider.Text(""), kind: provider.KindText},
 		{value: provider.Binary(nil), kind: provider.KindBinary},
 		{value: provider.Timestamp{}, kind: provider.KindTimestamp},
+		{value: provider.UUID{}, kind: provider.KindUUID},
+		{value: provider.JSON("null"), kind: provider.KindJSON},
 	} {
 		if got := tc.value.Kind(); got != tc.kind {
 			t.Errorf("%T.Kind() = %v, want %v", tc.value, got, tc.kind)
@@ -59,6 +61,9 @@ func TestValidateBindingsAcceptsTransportValues(t *testing.T) {
 		{Kind: provider.KindBinary},
 		{Kind: provider.KindBinary},
 		{Kind: provider.KindTimestamp},
+		{Kind: provider.KindUUID},
+		{Kind: provider.KindJSON},
+		{Kind: provider.KindJSON, Nullable: true},
 		{Kind: provider.KindText, Nullable: true},
 	}}
 	bindings := provider.Bindings{
@@ -69,6 +74,9 @@ func TestValidateBindingsAcceptsTransportValues(t *testing.T) {
 		provider.Binary{7, 9},
 		provider.Binary(nil),
 		provider.Timestamp(time.Date(2026, time.November, 26, 9, 0, 0, 0, time.UTC)),
+		provider.UUID{},
+		provider.JSON("null"),
+		provider.Null{},
 		provider.Null{},
 	}
 	if err := command.ValidateBindings(bindings); err != nil {
@@ -101,8 +109,11 @@ func TestValidateBindingsRejectsInvalidLayoutWithSafeDiagnostics(t *testing.T) {
 		{"too few values", textSlot, provider.Bindings{provider.Integer(1)}, "got 1 values for 2 slots"},
 		{"too many values", textSlot, provider.Bindings{provider.Integer(1), text, text}, "got 3 values for 2 slots"},
 		{"invalid null slot kind", provider.Slot{Name: slotName, Kind: provider.KindNull, Nullable: true}, provider.Bindings{provider.Integer(1), provider.Null{}}, "slot 2 has an invalid kind"},
-		{"unknown slot kind", provider.Slot{Name: slotName, Kind: provider.KindTimestamp + 1}, provider.Bindings{provider.Integer(1), text}, "slot 2 has an invalid kind"},
+		{"unknown slot kind", provider.Slot{Name: slotName, Kind: provider.KindJSON + 1}, provider.Bindings{provider.Integer(1), text}, "slot 2 has an invalid kind"},
 		{"null in required slot", textSlot, provider.Bindings{provider.Integer(1), provider.Null{}}, "slot 2 does not accept null"},
+		{"invalid raw JSON", provider.Slot{Kind: provider.KindJSON}, provider.Bindings{provider.Integer(1), provider.JSON(payload)}, "slot 2 has invalid JSON"},
+		{"invalid UTF-8 JSON", provider.Slot{Kind: provider.KindJSON}, provider.Bindings{provider.Integer(1), provider.JSON{'"', 0xff, '"'}}, "slot 2 has invalid JSON"},
+		{"JSON in text slot", textSlot, provider.Bindings{provider.Integer(1), provider.JSON("{}")}, "slot 2 has the wrong value kind"},
 		{"out of order", textSlot, provider.Bindings{text, provider.Integer(1)}, "slot 1 has the wrong value kind"},
 		{"wrong concrete kind", provider.Slot{Name: slotName, Kind: provider.KindBoolean}, provider.Bindings{provider.Integer(1), text}, "slot 2 has the wrong value kind"},
 		{"nil interface", nullableText, provider.Bindings{provider.Integer(1), nil}, "slot 2 has an unsupported value type"},

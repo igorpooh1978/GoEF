@@ -2,6 +2,8 @@
 
 GoEF can compile one PostgreSQL equality filter and an explicit projection of mapped Go fields. Compile once and supply a typed value at each execution. The compiler quotes schema, table and column names and sends the value in a separate parameter slot. [Issue #36](https://github.com/igorpooh1978/GoEF/issues/36)
 
+For conjunctive filters, joins, ordering, lists and transaction-bound reads on the four bundled providers, see [Typed billing queries and transactions](RELATIONAL_BILLING.md).
+
 ## Read settings by key
 
 Define the row according to the existing table. Pointer fields represent SQL NULL.
@@ -44,6 +46,6 @@ Use `plan.FetchSessionNeutral(ctx, backend, key)` to keep the physical session a
 
 ## Supported scope
 
-This path accepts signed integers, booleans, strings, `float64`, byte slices and `time.Time`, along with pointers to those types in projected fields. The caller maps fields to PostgreSQL columns that the pgx `database/sql` driver can read as the corresponding transport types. UUID, JSONB, arrays and exact decimal values need separately supported mappings. The equality argument is non-null. Equality matches only non-null predicate columns. PostgreSQL governs equality and collation.
+This path accepts signed integers, booleans, strings, `float64`, byte slices and `time.Time`, along with pointers to those types in projected fields. The caller maps fields to PostgreSQL columns that the pgx `database/sql` driver can read as the corresponding transport types. The core also provides [UUID and JSON mappings](RELATIONAL_BILLING.md#types-and-versions). Arrays and exact decimal query projections have separate contracts. The equality argument is non-null. Equality matches only non-null predicate columns. PostgreSQL governs equality and collation.
 
 The API reads a single mapped relation with one predicate. Entity tracking, transaction-bound execution, joins, ordering, collection terminals and the other provider dialects remain outside this read path. Once materialized, the result is an ordinary Go value that can be used with LINQ to Objects. [Architecture and remaining cases](../architecture/LINQ_QUERYABLE.md)

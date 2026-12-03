@@ -10,6 +10,10 @@ The first alpha retired a used physical connection after each ordinary query. Th
 
 The review follow-up restores read-only builds of the conformance module and covers a deferred foreign key rejection during native PostgreSQL commit. The live fixture checks the typed rollback, durable data and reuse of the original connection. [Follow-up evidence](../evidence/W005/POSTGRES_NATIVE_TRANSACTIONS.md#deferred-foreign-key-rejection-at-commit)
 
+## Relational billing adoption
+
+[Issue #40](https://github.com/igorpooh1978/GoEF/issues/40) adds typed relational reads on the four bundled providers and reads on existing transactions. See the [query guide](../user/RELATIONAL_BILLING.md) and [engine-level evidence](../evidence/W008/RELATIONAL_BILLING.md) for the scoped results and remaining acceptance gates.
+
 ## Published baseline and wave handoff
 
 | Issue | Handoff |

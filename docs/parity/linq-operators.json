@@ -20574,7 +20574,7 @@
       "tests": [
         "test/EFCore.Specification.Tests/Query/OwnedQueryTestBase.cs#L36"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "ef-extension",
       "providerCells": {
         "postgres": "planned",
@@ -20582,12 +20582,15 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 40,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
-        "LINQ-CONFORMANCE-001-S02"
+        "LINQ-CONFORMANCE-001-S02",
+        "LINQ-REL-001-S01"
       ],
-      "executableTests": [],
+      "executableTests": [
+        "test/conformance/driverlab/relational_query_test.go#TestRelationalQueryable"
+      ],
       "evidenceSha": null
     },
     {
@@ -24250,7 +24253,7 @@
       "tests": [
         "src/libraries/System.Linq.Queryable/tests/JoinTests.cs#L57"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "server",
       "providerCells": {
         "postgres": "planned",
@@ -24258,12 +24261,15 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 40,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
-        "LINQ-CONFORMANCE-001-S02"
+        "LINQ-CONFORMANCE-001-S02",
+        "LINQ-REL-001-S01"
       ],
-      "executableTests": [],
+      "executableTests": [
+        "test/conformance/driverlab/relational_query_test.go#TestRelationalQueryable"
+      ],
       "evidenceSha": null
     },
     {
@@ -24731,7 +24737,7 @@
       "tests": [
         "src/libraries/System.Linq.Queryable/tests/OrderByTests.cs#L28"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "server",
       "providerCells": {
         "postgres": "planned",
@@ -24739,12 +24745,15 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 40,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
-        "LINQ-CONFORMANCE-001-S02"
+        "LINQ-CONFORMANCE-001-S02",
+        "LINQ-REL-001-S01"
       ],
-      "executableTests": [],
+      "executableTests": [
+        "test/conformance/driverlab/relational_query_test.go#TestRelationalQueryable"
+      ],
       "evidenceSha": null
     },
     {
@@ -24965,7 +24974,7 @@
       "tests": [
         "src/libraries/System.Linq.Queryable/tests/SelectTests.cs#L22"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "server",
       "providerCells": {
         "postgres": "planned",
@@ -24973,15 +24982,16 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 40,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
         "LINQ-CONFORMANCE-001-S02",
         "LINQ-PG-001-S01",
-        "LINQ-PG-001-S03"
+        "LINQ-PG-001-S03",
+        "LINQ-REL-001-S01"
       ],
       "executableTests": [
-        "test/conformance/driverlab/postgres_queryable_test.go#TestPostgresQueryableEquality"
+        "test/conformance/driverlab/relational_query_test.go#TestRelationalQueryable"
       ],
       "evidenceSha": null
     },
@@ -25778,7 +25788,7 @@
       "tests": [
         "src/libraries/System.Linq.Queryable/tests/WhereTests.cs#L15"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "server",
       "providerCells": {
         "postgres": "planned",
@@ -25786,15 +25796,16 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 40,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
         "LINQ-CONFORMANCE-001-S02",
         "LINQ-PG-001-S01",
-        "LINQ-PG-001-S03"
+        "LINQ-PG-001-S03",
+        "LINQ-REL-001-S01"
       ],
       "executableTests": [
-        "test/conformance/driverlab/postgres_queryable_test.go#TestPostgresQueryableEquality"
+        "test/conformance/driverlab/relational_query_test.go#TestRelationalQueryable"
       ],
       "evidenceSha": null
     },

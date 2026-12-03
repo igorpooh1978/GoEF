@@ -78,7 +78,16 @@ func NewExternalCommands(dialect Dialect, commands NativeCommands) (*External, e
 	if err := stack.validateDialect(dialect); err != nil {
 		return nil, err
 	}
-	return &External{shared: &externalTx{native: commands, savepoints: stack}}, nil
+	return &External{shared: &externalTx{readDialect: dialect, native: commands, savepoints: stack}}, nil
+}
+
+// NewExternalWithDialect coordinates typed reads and other operations on a
+// caller-owned database/sql transaction. The caller retains completion.
+func NewExternalWithDialect(dialect Dialect, native *sql.Tx) (*External, error) {
+	if native == nil {
+		return nil, goeferr.NewInvalidState()
+	}
+	return NewExternalCommands(dialect, sqlCommands{native})
 }
 
 func nilCommands(commands NativeCommands) bool {

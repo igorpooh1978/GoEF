@@ -120,16 +120,23 @@ func (c Command) ValidateBindings(bindings Bindings) error {
 		return fmt.Errorf("provider bindings: got %d values for %d slots", len(bindings), len(c.Slots))
 	}
 	for i, slot := range c.Slots {
-		if slot.Kind < KindInteger || slot.Kind > KindTimestamp {
+		if slot.Kind < KindInteger || slot.Kind > KindJSON {
 			return fmt.Errorf("provider bindings: slot %d has an invalid kind", i+1)
 		}
 		value := bindings[i]
-		switch value.(type) {
+		switch value := value.(type) {
 		case Null:
 			if !slot.Nullable {
 				return fmt.Errorf("provider bindings: slot %d does not accept null", i+1)
 			}
-		case Integer, Float, Boolean, Text, Binary, Timestamp:
+		case JSON:
+			if slot.Kind != KindJSON {
+				return fmt.Errorf("provider bindings: slot %d has the wrong value kind", i+1)
+			}
+			if !value.Valid() {
+				return fmt.Errorf("provider bindings: slot %d has invalid JSON", i+1)
+			}
+		case Integer, Float, Boolean, Text, Binary, Timestamp, UUID:
 			if value.Kind() != slot.Kind {
 				return fmt.Errorf("provider bindings: slot %d has the wrong value kind", i+1)
 			}

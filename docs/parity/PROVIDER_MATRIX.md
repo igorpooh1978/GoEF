@@ -21,6 +21,8 @@ The optional session-neutral read scenarios exercise all four adapters. They che
 
 PostgreSQL 18.7 with pgx v5.13.0 also has source evidence for the transactional migration executor, the native pgx transaction API, and the typed equality projection. Those results apply to the specified contracts and database profile. [Migrations](../evidence/W006/POSTGRES_MIGRATIONS.md) · [Native transactions](../evidence/W005/POSTGRES_NATIVE_TRANSACTIONS.md) · [Typed equality read](../evidence/W008/POSTGRES_EQUALITY_READ.md)
 
+The relational billing fixture compares a shared GoEF query with each native driver on PostgreSQL 16.15, SQLite 3.54.1, MySQL 8.4.13.1 and SQL Server 2022 CU28. It covers bound filters, joins, ordering, transaction affinity and UUID/JSON values. The separate portal fixture checks atomic writes with native pgx. [Scoped evidence](../evidence/W008/RELATIONAL_BILLING.md)
+
 ## Acceptance per version
 
 | Suite | Required proof | W000 execution |

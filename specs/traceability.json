@@ -580,6 +580,118 @@
       "status": "SPECIFIED"
     },
     {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S01",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S02",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S03",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S04",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S05",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S06",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-PORTAL-PG-001",
+      "scenarioId": "LINQ-PORTAL-PG-001-S07",
+      "spec": "specs/features/linq/portal-postgres-001.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
       "featureId": "LINQ-QUERYABLE-001",
       "scenarioId": "LINQ-QUERYABLE-001-S01",
       "spec": "specs/features/linq/queryable.feature",
@@ -619,6 +731,54 @@
       "docs": [
         "docs/architecture/LINQ_QUERYABLE.md",
         "docs/user/LINQ_TO_ENTITIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-REL-001",
+      "scenarioId": "LINQ-REL-001-S01",
+      "spec": "specs/features/linq/relational-query.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-REL-001",
+      "scenarioId": "LINQ-REL-001-S02",
+      "spec": "specs/features/linq/relational-query.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-REL-001",
+      "scenarioId": "LINQ-REL-001-S03",
+      "spec": "specs/features/linq/relational-query.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/40"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md",
+        "docs/user/RELATIONAL_BILLING.md"
       ],
       "test": null,
       "evidence": null,

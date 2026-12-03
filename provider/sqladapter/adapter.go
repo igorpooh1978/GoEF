@@ -89,16 +89,22 @@ func (l *lease) query(ctx context.Context, command provider.Command, bindings pr
 	if err != nil {
 		return nil, err
 	}
-	for _, column := range command.Columns {
-		if column.Kind < provider.KindInteger || column.Kind > provider.KindTimestamp {
-			return nil, goeferr.NewInvalidState()
-		}
-	}
 	// A dispatched command requires discard until a reviewed stream has been
 	// completely consumed and closed. Earlier commands may already require it.
 	mayReuse := sessionNeutral && !l.discard
-	l.discard = true
-	rows, err := l.conn.QueryContext(ctx, command.SQL, args...)
+	return l.openRows(ctx, command.Columns, mayReuse, func() (DriverRows, error) {
+		l.discard = true
+		return l.conn.QueryContext(ctx, command.SQL, args...)
+	})
+}
+
+func (l *lease) openRows(ctx context.Context, columns []provider.Column, mayReuse bool, query func() (DriverRows, error)) (provider.Rows, error) {
+	for _, column := range columns {
+		if column.Kind < provider.KindInteger || column.Kind > provider.KindJSON {
+			return nil, goeferr.NewInvalidState()
+		}
+	}
+	rows, err := query()
 	if err != nil {
 		return nil, l.backend.failure(ctx, goeferr.PhaseRead, err)
 	}
@@ -114,12 +120,12 @@ func (l *lease) query(ctx context.Context, command provider.Command, bindings pr
 		primary := l.backend.failure(ctx, goeferr.PhaseRead, err)
 		return nil, errors.Join(primary, l.backend.failure(ctx, goeferr.PhaseRelease, rows.Close()))
 	}
-	if len(names) != len(command.Columns) {
+	if len(names) != len(columns) {
 		primary := l.backend.materialization()
 		return nil, errors.Join(primary, l.backend.failure(ctx, goeferr.PhaseRelease, rows.Close()))
 	}
 
-	result := newStream(l, rows, ctx, command.Columns)
+	result := newStream(l, rows, ctx, columns)
 	result.mayReuse = mayReuse
 	l.rows = result
 	return result, nil
@@ -146,14 +152,21 @@ func (l *lease) Exec(ctx context.Context, command provider.Command, bindings pro
 }
 
 func (l *lease) preflight(ctx context.Context, command provider.Command, bindings provider.Bindings, phase goeferr.Phase) ([]any, error) {
-	if ctx == nil || l.conn == nil || command.SQL == "" {
+	if ctx == nil || l.conn == nil {
 		return nil, goeferr.NewInvalidState()
 	}
 	if l.rows != nil {
 		return nil, goeferr.NewContextBusy()
 	}
+	return l.backend.bind(ctx, command, bindings, phase)
+}
+
+func (b *Backend) bind(ctx context.Context, command provider.Command, bindings provider.Bindings, phase goeferr.Phase) ([]any, error) {
+	if ctx == nil || command.SQL == "" {
+		return nil, goeferr.NewInvalidState()
+	}
 	if err := ctx.Err(); err != nil {
-		return nil, l.backend.failure(ctx, phase, err)
+		return nil, b.failure(ctx, phase, err)
 	}
 	if err := command.ValidateBindings(bindings); err != nil {
 		return nil, errors.Join(goeferr.NewInvalidState(), err)

@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"math"
 	"time"
+	"uuid"
 
 	"github.com/igorpooh1978/GoEF/provider"
 )
@@ -38,6 +39,10 @@ func sqlValue(binding provider.Value) any {
 		return []byte(value)
 	case provider.Timestamp:
 		return time.Time(value)
+	case provider.UUID:
+		return uuid.UUID(value).String()
+	case provider.JSON:
+		return string(value)
 	default:
 		return nil
 	}
@@ -92,6 +97,30 @@ func cellValue(raw any, column provider.Column, integerBool bool) (provider.Valu
 		if value, ok := raw.(time.Time); ok {
 			return provider.Timestamp(value), true
 		}
+	case provider.KindUUID:
+		if id, ok := raw.([16]byte); ok {
+			return provider.UUID(id), true
+		}
+		var id uuid.UUID
+		if err := id.UnmarshalText(textBytes(raw)); err == nil {
+			return provider.UUID(id), true
+		}
+	case provider.KindJSON:
+		data := provider.JSON(textBytes(raw))
+		if data.Valid() {
+			return data, true
+		}
 	}
 	return nil, false
+}
+
+func textBytes(raw any) []byte {
+	switch value := raw.(type) {
+	case []byte:
+		return value
+	case string:
+		return []byte(value)
+	default:
+		return nil
+	}
 }

@@ -1,6 +1,7 @@
 package queryable
 
 import (
+	"encoding/json"
 	"reflect"
 	"slices"
 	"time"
@@ -50,6 +51,14 @@ func (f mappedField) scalar() reflect.Type {
 }
 
 func scalarKind(typ reflect.Type) provider.Kind {
+	switch typ {
+	case reflect.TypeFor[model.UUID]():
+		return provider.KindUUID
+	case reflect.TypeFor[json.RawMessage]():
+		return provider.KindJSON
+	case reflect.TypeFor[time.Time]():
+		return provider.KindTimestamp
+	}
 	switch typ.Kind() {
 	case reflect.Bool:
 		return provider.KindBoolean
@@ -62,10 +71,6 @@ func scalarKind(typ reflect.Type) provider.Kind {
 	case reflect.Slice:
 		if typ.Elem() == reflect.TypeFor[byte]() {
 			return provider.KindBinary
-		}
-	case reflect.Struct:
-		if typ == reflect.TypeFor[time.Time]() {
-			return provider.KindTimestamp
 		}
 	}
 	return 0
@@ -85,6 +90,10 @@ func argument(value reflect.Value, kind provider.Kind) provider.Value {
 		return provider.Binary(value.Bytes())
 	case provider.KindTimestamp:
 		return provider.Timestamp(value.Interface().(time.Time))
+	case provider.KindUUID:
+		return provider.UUID(value.Interface().(model.UUID))
+	case provider.KindJSON:
+		return provider.JSON(slices.Clone(value.Bytes()))
 	default:
 		return nil
 	}
@@ -129,6 +138,16 @@ func (f mappedField) store(target reflect.Value, value provider.Value) bool {
 			return false
 		}
 		target.Set(reflect.ValueOf(time.Time(cell)))
+	case provider.UUID:
+		if f.kind != provider.KindUUID {
+			return false
+		}
+		target.Set(reflect.ValueOf(model.UUID(cell)))
+	case provider.JSON:
+		if f.kind != provider.KindJSON || !cell.Valid() {
+			return false
+		}
+		target.SetBytes(slices.Clone([]byte(cell)))
 	default:
 		return false
 	}
