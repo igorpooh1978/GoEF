@@ -23,6 +23,8 @@ PostgreSQL 18.7 with pgx v5.13.0 also has source evidence for the transactional 
 
 The relational billing fixture compares a shared GoEF query with each native driver on PostgreSQL 16.15, SQLite 3.54.1, MySQL 8.4.13.1 and SQL Server 2022 CU28. It covers bound filters, joins, ordering, transaction affinity and UUID/JSON values. The separate portal fixture checks atomic writes with native pgx. [Scoped evidence](../evidence/W008/RELATIONAL_BILLING.md)
 
+The payment lookup and expired checkout suites check left-join null extension, coalesce, SQL comparisons and canonical UUID pagination on all four adapters. The PostgreSQL 16.15 fixture also runs EF Core/Npgsql and direct pgx over the same seed. [Billing query evidence](../evidence/W008/BILLING_PAYMENT_QUERIES.md)
+
 ## Acceptance per version
 
 | Suite | Required proof | W000 execution |

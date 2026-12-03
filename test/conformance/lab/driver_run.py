@@ -143,6 +143,8 @@ LOCK_TIMEOUT_CODES = {"postgres": "55P03", "sqlite": "5", "sqlserver": "1222", "
 TEST_ARGS = ("-test.run=^TestDriverGherkin$", "-test.v", "-test.count=1", "-test.timeout=3m")
 MODEL_TYPES_RESULT_PREFIX = "GOEF_MODEL_TYPES_RESULT="
 OWNED_TX_RESULT_PREFIX = "GOEF_OWNED_TX_RESULT="
+BILLING_QUERIES_RESULT_PREFIX = "GOEF_BILLING_QUERIES_RESULT="
+BILLING_QUERIES_SCENARIOS = ("LINQ-BILLING-001-S01", "LINQ-BILLING-001-S02")
 RELATIONAL_QUERY_RESULT_PREFIX = "GOEF_RELATIONAL_QUERY_RESULT="
 RELATIONAL_QUERY_SCENARIOS = ("LINQ-REL-001-S01", "LINQ-REL-001-S02", "LINQ-REL-001-S03")
 SAVEPOINT_TX_RESULT_PREFIX = "GOEF_SAVEPOINT_TX_RESULT="
@@ -426,7 +428,7 @@ def verified_results(output, provider, profile_name=None):
 
 def driver_test_options(*, model_types=False, owned_tx=False, savepoint_tx=False,
                         save_changes=False, tx_options=False, decimal_binding=False, commit_outcome=False,
-                        production_adapters=False, relational_query=False):
+                        production_adapters=False, relational_query=False, billing_queries=False):
     tests = ["TestDriverGherkin"]
     environment = {}
     if model_types:
@@ -456,6 +458,9 @@ def driver_test_options(*, model_types=False, owned_tx=False, savepoint_tx=False
     if relational_query:
         tests.append("TestRelationalQueryable")
         environment["GOEF_DRIVERLAB_RELATIONAL_QUERY"] = "1"
+    if billing_queries:
+        tests.append("TestBillingQueries")
+        environment["GOEF_DRIVERLAB_BILLING_QUERIES"] = "1"
     if not environment:
         return TEST_ARGS, environment
     return (f"-test.run=^({'|'.join(tests)})$", *TEST_ARGS[1:]), environment
@@ -484,6 +489,13 @@ def _verified_profile_scenarios(output, prefix, scenarios, provider, profile, en
 
 def verified_model_type_result(output, provider, profile, engine_version):
     return _verified_profile_scenarios(output, MODEL_TYPES_RESULT_PREFIX, ("MODEL-TYPE-001-S02",), provider, profile, engine_version)[0]
+
+
+def verified_billing_queries_results(output, provider, profile, engine_version):
+    return _verified_profile_scenarios(
+        output, BILLING_QUERIES_RESULT_PREFIX, BILLING_QUERIES_SCENARIOS,
+        provider, profile, engine_version,
+    )
 
 
 def verified_relational_query_results(output, provider, profile, engine_version):
@@ -582,7 +594,7 @@ def sqlserver_provisioning_reason(error):
 def run_provider(profile_name, binary, accepted_eulas, *,
                  model_types=False, owned_tx=False, savepoint_tx=False,
                  save_changes=False, tx_options=False, decimal_binding=False, commit_outcome=False,
-                 production_adapters=False, relational_query=False):
+                 production_adapters=False, relational_query=False, billing_queries=False):
     profile = PROFILES[profile_name]
     provider = profile.provider
     phase = "build"
@@ -605,7 +617,7 @@ def run_provider(profile_name, binary, accepted_eulas, *,
                 model_types=model_types, owned_tx=owned_tx, savepoint_tx=savepoint_tx,
                 save_changes=save_changes, tx_options=tx_options, decimal_binding=decimal_binding,
                 commit_outcome=commit_outcome, production_adapters=production_adapters,
-                relational_query=relational_query,
+                relational_query=relational_query, billing_queries=billing_queries,
             )
             env.update(extra_env)
             coverage_path = path / COVERAGE_FILE
@@ -649,6 +661,8 @@ def run_provider(profile_name, binary, accepted_eulas, *,
             report["model_types"] = verified_model_type_result(output, provider, profile_name, profile.version)
         if owned_tx:
             report["owned_tx"] = verified_owned_tx_result(output, provider, profile_name, profile.version)
+        if billing_queries:
+            report["billing_queries"] = verified_billing_queries_results(output, provider, profile_name, profile.version)
         if relational_query:
             report["relational_query"] = verified_relational_query_results(output, provider, profile_name, profile.version)
         if savepoint_tx:
@@ -696,6 +710,7 @@ def main(argv=None):
     parser.add_argument("--commit-outcome", action="store_true", help="also verify synthetic commit outcome faults")
     parser.add_argument("--production-adapters", action="store_true", help="also run the production adapter application suite")
     parser.add_argument("--relational-query", action="store_true", help="also verify typed relational queries and transaction reads")
+    parser.add_argument("--billing-queries", action="store_true", help="also verify payment lookups and expired checkout pages")
     parser.add_argument(SQLSERVER_EULA, action="store_true", help="accept the SQL Server 2022 Developer EULA")
     parser.add_argument(LEGACY_SQLSERVER_EULA, action="store_true", help="accept the selected SQL Server 2017 or 2019 Developer EULA")
     args = parser.parse_args(argv)
@@ -730,7 +745,7 @@ def main(argv=None):
                             savepoint_tx=args.savepoint_tx, save_changes=args.save_changes,
                             tx_options=args.tx_options, decimal_binding=args.decimal_binding,
                             commit_outcome=args.commit_outcome, production_adapters=args.production_adapters,
-                            relational_query=args.relational_query)
+                            relational_query=args.relational_query, billing_queries=args.billing_queries)
                 for provider, name in selected.items()
             ]
             for task in tasks:

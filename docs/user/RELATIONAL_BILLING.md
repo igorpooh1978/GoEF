@@ -95,6 +95,8 @@ current, found, err := subscription.Fetch(ctx, backend)
 
 Join columns must have the same Go key type and belong to the participating sources. A SQL NULL join key has no match. The plan selects only the declared columns. Keep application-specific lock statements, such as the portal's `FOR UPDATE OF s`, on the transaction's existing `Scan` path.
 
+For the left-joined payment details and cursor-based expired trial lookup, see [Payment lookups and expired checkout pages](BILLING_PAYMENT_QUERIES.md).
+
 ## Read and write in the same transaction
 
 Start with `postgres.BeginTx(ctx, pool, sql.TxOptions{})` for a native pgx pool. Invoke the typed terminal on the returned transaction. Use existing `Exec`, `Scan` or `SaveChanges` for writes and lock statements. Return any mutation error so the operation can roll back.

@@ -166,6 +166,102 @@
       "status": "SPECIFIED"
     },
     {
+      "featureId": "LINQ-BILLING-001",
+      "scenarioId": "LINQ-BILLING-001-S01",
+      "spec": "specs/features/linq/billing-queries.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/42"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-BILLING-001",
+      "scenarioId": "LINQ-BILLING-001-S02",
+      "spec": "specs/features/linq/billing-queries.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/42"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-BILLING-PG-001",
+      "scenarioId": "LINQ-BILLING-PG-001-S01",
+      "spec": "specs/features/linq/billing-payment-postgres.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/42"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-BILLING-PG-001",
+      "scenarioId": "LINQ-BILLING-PG-001-S02",
+      "spec": "specs/features/linq/billing-payment-postgres.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/42"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-BILLING-PG-001",
+      "scenarioId": "LINQ-BILLING-PG-001-S03",
+      "spec": "specs/features/linq/billing-payment-postgres.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/42"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
+      "featureId": "LINQ-BILLING-PG-001",
+      "scenarioId": "LINQ-BILLING-PG-001-S04",
+      "spec": "specs/features/linq/billing-payment-postgres.feature",
+      "issues": [
+        "https://github.com/igorpooh1978/GoEF/issues/42"
+      ],
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/evidence/W008/BILLING_PAYMENT_QUERIES.md",
+        "docs/user/BILLING_PAYMENT_QUERIES.md"
+      ],
+      "test": null,
+      "evidence": null,
+      "status": "SPECIFIED"
+    },
+    {
       "featureId": "LINQ-BOUNDARY-001",
       "scenarioId": "LINQ-BOUNDARY-001-S01",
       "spec": "specs/features/linq/boundary.feature",

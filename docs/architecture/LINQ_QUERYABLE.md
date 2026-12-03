@@ -13,6 +13,8 @@ The PostgreSQL compiler selects explicit columns, quotes schema and identifiers,
 
 The typed source and column descriptors lower into one relational plan with bound filters, inner joins, ordering and a narrow projection. PostgreSQL, SQLite, MySQL and SQL Server render that plan with their own identifier delimiters and parameter markers. The list and bounded single-row terminals share a decoder backed by the execution SPI. A transaction terminal uses the existing operation gate and physical connection, and it closes its row stream before returning to the owner. [API and examples](../user/RELATIONAL_BILLING.md) · [Issue #40](https://github.com/igorpooh1978/GoEF/issues/40)
 
+Left joins distinguish model nullability from null extension in the result. A COALESCE projection is nullable only when both inputs can be NULL. The relational plan carries comparisons and a bound page limit. The UUID cursor applies the same order to the cursor comparison and ORDER BY on each dialect. Custom compilers opt into the additional operators with `SelectFeatureCompiler`. Use keyed literals when constructing the provider-facing read plan. [Payment query guide](../user/BILLING_PAYMENT_QUERIES.md)
+
 ## Remaining composition contract
 
 **Proposed contract · LINQ-QUERYABLE-001 · [issue #4](https://github.com/igorpooh1978/GoEF/issues/4).** Building a query returns a new typed plan. Two plans derived from the same root can carry different predicates and projections. Composition opens no connection. A terminal operation receives the caller's context and executes through its selected provider.

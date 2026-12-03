@@ -24391,7 +24391,7 @@
       "tests": [
         "src/libraries/System.Linq.Queryable/tests/LeftJoinTests.cs#L58"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "server",
       "providerCells": {
         "postgres": "planned",
@@ -24399,12 +24399,16 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 42,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
-        "LINQ-CONFORMANCE-001-S02"
+        "LINQ-CONFORMANCE-001-S02",
+        "LINQ-BILLING-001-S01"
       ],
-      "executableTests": [],
+      "executableTests": [
+        "test/conformance/driverlab/billing_queries_test.go#TestBillingQueries",
+        "providers/postgres/billing_payment_integration_test.go#TestPaymentBillingPostgres"
+      ],
       "evidenceSha": null
     },
     {
@@ -25507,7 +25511,7 @@
       "tests": [
         "src/libraries/System.Linq.Queryable/tests/TakeTests.cs#L16"
       ],
-      "status": "DISCOVERED",
+      "status": "PARTIAL",
       "semanticProfile": "server",
       "providerCells": {
         "postgres": "planned",
@@ -25515,12 +25519,16 @@
         "sqlserver": "planned",
         "mysql": "planned"
       },
-      "issue": 4,
+      "issue": 42,
       "scenarioIds": [
         "LINQ-BOUNDARY-001-S01",
-        "LINQ-CONFORMANCE-001-S02"
+        "LINQ-CONFORMANCE-001-S02",
+        "LINQ-BILLING-001-S02"
       ],
-      "executableTests": [],
+      "executableTests": [
+        "test/conformance/driverlab/billing_queries_test.go#TestBillingQueries",
+        "providers/postgres/billing_payment_integration_test.go#TestPaymentBillingPostgres"
+      ],
       "evidenceSha": null
     },
     {

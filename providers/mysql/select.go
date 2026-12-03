@@ -14,6 +14,9 @@ func (Compiler) Descriptor() provider.Descriptor {
 	return provider.Descriptor{ID: providerID, Major: provider.SPIMajor}
 }
 
+// SelectFeatures reports the optional relational operations this dialect supports.
+func (Compiler) SelectFeatures() queryable.SelectFeatures { return relsql.Features }
+
 // CompileSelect translates the validated read into parameterized SQL.
 func (c Compiler) CompileSelect(read queryable.SelectRead) (string, error) {
 	return (relsql.Compiler{Provider: providerID, Schema: c.Schema}).Compile(read)
