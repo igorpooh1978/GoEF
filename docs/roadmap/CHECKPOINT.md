@@ -18,6 +18,10 @@ The review follow-up restores read-only builds of the conformance module and cov
 
 [Issue #42](https://github.com/igorpooh1978/GoEF/issues/42) extends the query plan for payments and expired trial checkouts across the four bundled providers. [Query guide](../user/BILLING_PAYMENT_QUERIES.md) | [Acceptance evidence](../evidence/W008/BILLING_PAYMENT_QUERIES.md)
 
+## Billing settlement on PostgreSQL
+
+[Issue #44](https://github.com/igorpooh1978/GoEF/issues/44) verifies portal billing Apply replay, row locks, deduplication and rollback on PostgreSQL 16.15. [Scenarios and evidence](../evidence/W005/POSTGRES_BILLING_APPLY.md)
+
 ## Published baseline and wave handoff
 
 | Issue | Handoff |

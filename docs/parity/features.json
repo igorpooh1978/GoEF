@@ -4959,6 +4959,87 @@
         "docs/user/BILLING_PAYMENT_QUERIES.md"
       ],
       "evidence": null
+    },
+    {
+      "id": "TX-PG-APPLY-001",
+      "family": "transactions",
+      "origin": "GOEF_EXTENSION",
+      "scope": "SPECIALIZED",
+      "upstream": [],
+      "contract": "Verify replay, concurrent settlement, row lock order, audit and outbox deduplication, and late failure recovery in the portal billing Apply workflow.",
+      "goApi": {
+        "status": "IMPLEMENTED",
+        "description": "Reuse postgres.BeginTx, Tx.Scan, FetchTx, Tx.ReadTransaction and Tx.Exec within one native pgx transaction."
+      },
+      "wave": "W005",
+      "issues": [
+        44
+      ],
+      "dependencies": [
+        "TX-PG-NATIVE-001",
+        "LINQ-BILLING-PG-001"
+      ],
+      "providers": {
+        "postgres": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.15"
+          ],
+          "driverVersions": [
+            "pgx v5.13.0"
+          ],
+          "reason": "The linked evidence covers the scoped PostgreSQL workflow. The integrated release gate has separate evidence.",
+          "evidence": null
+        },
+        "sqlite": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "This workflow fixture targets the portal's PostgreSQL schema and row-lock SQL.",
+          "evidence": null
+        },
+        "sqlserver": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "This workflow fixture targets the portal's PostgreSQL schema and row-lock SQL.",
+          "evidence": null
+        },
+        "mysql": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "This workflow fixture targets the portal's PostgreSQL schema and row-lock SQL.",
+          "evidence": null
+        }
+      },
+      "scenarios": [
+        "TX-PG-APPLY-001-S01",
+        "TX-PG-APPLY-001-S02",
+        "TX-PG-APPLY-001-S03",
+        "TX-PG-APPLY-001-S04",
+        "TX-PG-APPLY-001-S05",
+        "TX-PG-APPLY-001-S06",
+        "TX-PG-APPLY-001-S07",
+        "TX-PG-APPLY-001-S08"
+      ],
+      "tests": [
+        "providers/postgres/billing_apply_workflow_test.go#TestPortalBillingApply"
+      ],
+      "status": "PARTIAL",
+      "deviations": [
+        "The synthetic PostgreSQL fixture uses ordered GoEF Exec calls to exercise the portal SQL transaction. The portal uses pgx.Batch."
+      ],
+      "adr": null,
+      "docs": [
+        "docs/evidence/W005/POSTGRES_BILLING_APPLY.md",
+        "docs/user/TRANSACTIONS.md"
+      ],
+      "evidence": null
     }
   ]
 }
