@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add typed filters, ordering, inner joins, list materialization and transaction-bound reads on all four providers, with UUID and JSON mappings ([#40](https://github.com/igorpooh1978/GoEF/issues/40)).
 - Report a confirmed PostgreSQL rollback when a deferred foreign key rejects a native commit and the connection returns to idle ([#37](https://github.com/igorpooh1978/GoEF/issues/37)).
 - Synchronize the conformance test module with the released core version so read-only builds can run the provider suites ([#38](https://github.com/igorpooh1978/GoEF/issues/38)).
 

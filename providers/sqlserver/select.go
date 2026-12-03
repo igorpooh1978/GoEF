@@ -1,0 +1,20 @@
+package sqlserver
+
+import (
+	"github.com/igorpooh1978/GoEF/internal/relsql"
+	"github.com/igorpooh1978/GoEF/linq/queryable"
+	"github.com/igorpooh1978/GoEF/provider"
+)
+
+// Compiler renders GoEF relational reads. Schema optionally selects the SQL Server schema, such as dbo.
+type Compiler struct{ Schema string }
+
+// Descriptor names the execution provider required by compiled reads.
+func (Compiler) Descriptor() provider.Descriptor {
+	return provider.Descriptor{ID: providerID, Major: provider.SPIMajor}
+}
+
+// CompileSelect translates the validated read into parameterized SQL.
+func (c Compiler) CompileSelect(read queryable.SelectRead) (string, error) {
+	return (relsql.Compiler{Provider: providerID, Schema: c.Schema}).Compile(read)
+}

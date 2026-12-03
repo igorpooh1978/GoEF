@@ -9,6 +9,10 @@ The PostgreSQL compiler selects explicit columns, quotes schema and identifiers,
 - [User example](../user/LINQ_TO_ENTITIES.md)
 - [PostgreSQL conformance specification](../../specs/features/linq/postgres-equality-read.feature)
 
+## Relational selection
+
+The typed source and column descriptors lower into one relational plan with bound filters, inner joins, ordering and a narrow projection. PostgreSQL, SQLite, MySQL and SQL Server render that plan with their own identifier delimiters and parameter markers. The list and bounded single-row terminals share a decoder backed by the execution SPI. A transaction terminal uses the existing operation gate and physical connection, and it closes its row stream before returning to the owner. [API and examples](../user/RELATIONAL_BILLING.md) · [Issue #40](https://github.com/igorpooh1978/GoEF/issues/40)
+
 ## Remaining composition contract
 
 **Proposed contract · LINQ-QUERYABLE-001 · [issue #4](https://github.com/igorpooh1978/GoEF/issues/4).** Building a query returns a new typed plan. Two plans derived from the same root can carry different predicates and projections. Composition opens no connection. A terminal operation receives the caller's context and executes through its selected provider.

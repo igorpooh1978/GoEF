@@ -1,6 +1,11 @@
 package provider
 
-import "time"
+import (
+	"encoding/json"
+	"time"
+	"unicode/utf8"
+	"uuid"
+)
 
 // Kind identifies a portable transport value. The zero value is invalid.
 type Kind uint8
@@ -14,6 +19,8 @@ const (
 	KindText
 	KindBinary
 	KindTimestamp
+	KindUUID
+	KindJSON
 )
 
 // Value is one of the concrete transport values declared in this package.
@@ -44,6 +51,16 @@ type Binary []byte
 // Timestamp carries a time value. Precision and timezone mapping belong to the codec.
 type Timestamp time.Time
 
+// UUID carries the canonical 16 bytes of an RFC 9562 identifier.
+type UUID uuid.UUID
+
+// JSON carries one valid UTF-8 JSON value as raw bytes. The JSON literal null
+// is distinct from [Null]. Empty byte slices do not contain a JSON value.
+type JSON []byte
+
+// Valid reports whether v carries one complete UTF-8 JSON value.
+func (v JSON) Valid() bool { return utf8.Valid(v) && json.Valid(v) }
+
 // Kind returns the kind of a null.
 func (Null) Kind() Kind { return KindNull }
 
@@ -65,6 +82,12 @@ func (Binary) Kind() Kind { return KindBinary }
 // Kind returns the kind of a timestamp.
 func (Timestamp) Kind() Kind { return KindTimestamp }
 
+// Kind returns the kind of a UUID.
+func (UUID) Kind() Kind { return KindUUID }
+
+// Kind returns the kind of a JSON value.
+func (JSON) Kind() Kind { return KindJSON }
+
 func (Null) providerValue()      {}
 func (Integer) providerValue()   {}
 func (Float) providerValue()     {}
@@ -72,3 +95,5 @@ func (Boolean) providerValue()   {}
 func (Text) providerValue()      {}
 func (Binary) providerValue()    {}
 func (Timestamp) providerValue() {}
+func (UUID) providerValue()      {}
+func (JSON) providerValue()      {}

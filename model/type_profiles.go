@@ -13,6 +13,7 @@ var scalarProfiles = map[TypeProvider]scalarProfile{
 		types: map[ScalarKind]string{
 			ScalarBool: "boolean", ScalarInt: "bigint", ScalarInt8: "smallint", ScalarInt16: "smallint",
 			ScalarInt32: "integer", ScalarInt64: "bigint", ScalarString: "text", ScalarBytes: "bytea",
+			ScalarUUID: "uuid", ScalarJSON: "jsonb",
 		},
 		boundedText:   "varchar(%d)",
 		maxTextLength: 10_485_760,
@@ -21,12 +22,14 @@ var scalarProfiles = map[TypeProvider]scalarProfile{
 		types: map[ScalarKind]string{
 			ScalarBool: "INTEGER", ScalarInt: "INTEGER", ScalarInt8: "INTEGER", ScalarInt16: "INTEGER",
 			ScalarInt32: "INTEGER", ScalarInt64: "INTEGER", ScalarString: "TEXT", ScalarBytes: "BLOB",
+			ScalarUUID: "TEXT", ScalarJSON: "TEXT",
 		},
 	},
 	TypeSQLServer: {
 		types: map[ScalarKind]string{
 			ScalarBool: "bit", ScalarInt: "bigint", ScalarInt8: "smallint", ScalarInt16: "smallint",
 			ScalarInt32: "int", ScalarInt64: "bigint", ScalarString: "nvarchar(max)", ScalarBytes: "varbinary(max)",
+			ScalarUUID: "uniqueidentifier", ScalarJSON: "nvarchar(max)",
 		},
 		boundedText:   "nvarchar(%d)",
 		maxTextLength: 4_000,
@@ -35,6 +38,7 @@ var scalarProfiles = map[TypeProvider]scalarProfile{
 		types: map[ScalarKind]string{
 			ScalarBool: "boolean", ScalarInt: "bigint", ScalarInt8: "tinyint", ScalarInt16: "smallint",
 			ScalarInt32: "int", ScalarInt64: "bigint", ScalarString: "longtext CHARACTER SET utf8mb4", ScalarBytes: "longblob",
+			ScalarUUID: "char(36) CHARACTER SET ascii COLLATE ascii_bin", ScalarJSON: "json",
 		},
 		boundedText: "varchar(%d) CHARACTER SET utf8mb4",
 		// Four bytes per character, less the two-byte VARCHAR prefix, against the 65,535-byte row limit.

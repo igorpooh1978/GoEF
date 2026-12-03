@@ -2,7 +2,6 @@ package sqladapter
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"io"
 	"slices"
@@ -13,7 +12,7 @@ import (
 
 type stream struct {
 	lease     *lease
-	rows      *sql.Rows
+	rows      DriverRows
 	ctx       context.Context
 	columns   []provider.Column
 	raw       []any
@@ -24,7 +23,7 @@ type stream struct {
 	mayReuse  bool
 }
 
-func newStream(lease *lease, rows *sql.Rows, ctx context.Context, columns []provider.Column) *stream {
+func newStream(lease *lease, rows DriverRows, ctx context.Context, columns []provider.Column) *stream {
 	result := &stream{
 		lease: lease, rows: rows, ctx: ctx, columns: slices.Clone(columns),
 		raw: make([]any, len(columns)), targets: make([]any, len(columns)),

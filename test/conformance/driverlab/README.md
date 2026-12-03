@@ -48,6 +48,16 @@ A scenario passes only after its cleanup. Unbound steps, duplicate or missing ex
 
 Add `--model-types` to the local CI command to run the scalar type binding round trip on every selected profile. The Go fixture builds the table from `model.BindTypes`, inspects the native column metadata and checks parameterized values and nulls. Both Python launchers accept `--model-types` when selecting profiles directly. [Type binding scenario](../../../specs/features/model/model-type-001.feature) · [Issue #3](https://github.com/igorpooh1978/GoEF/issues/3)
 
+Run the same typed filtered join, read-own-writes rollback, and UUID and JSON fixtures on each provider. PostgreSQL 16.15 uses the image digest for the Alpine release. A SQL Server run requires the separate Developer EULA consent described above.
+
+```sh
+python -B test/conformance/lab/driver_run.py postgres --profile postgres-16.15 --relational-query
+python -B test/conformance/lab/driver_run.py sqlite mysql --relational-query
+python -B test/conformance/lab/driver_run.py sqlserver --relational-query --accept-sqlserver-eula
+```
+
+The report's relational_query entries require all three [portable scenarios](../../../specs/features/linq/relational-query.feature) to pass with the selected engine identity and fixture cleanup.
+
 Add `--owned-tx` to the local CI command to exercise the public owned transaction API on every selected profile. With one connection slot, the fixture traces the physical session, waits for a competing acquisition, reuses the session after both commit and rollback, and verifies committed rows on a separate physical connection. Both Python launchers accept `--owned-tx`. [Transaction scenario](../../../specs/features/transactions/tx-own-001.feature) · [Issue #2](https://github.com/igorpooh1978/GoEF/issues/2)
 
 Add `--savepoint-tx` to exercise managed savepoints and external ownership on each selected profile. The two scenario results confirm nested rollback and release, and detached participants leaving the native transaction and connection with their caller. Both Python launchers accept `--savepoint-tx`. [Savepoint scenarios](../../../specs/features/transactions/tx-savepoint-001.feature) · [Issue #2](https://github.com/igorpooh1978/GoEF/issues/2)

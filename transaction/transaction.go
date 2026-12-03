@@ -31,6 +31,7 @@ type Tx struct {
 }
 
 type ownedTx struct {
+	dialect      Dialect
 	mu           sync.Mutex
 	state        atomic.Value // State, initialized before publishing the handle
 	lifetime     context.Context
@@ -101,7 +102,7 @@ func begin(ctx context.Context, db *sql.DB, dialect Dialect, options sql.TxOptio
 
 func own(ctx context.Context, dialect Dialect, native NativeTransaction) *Tx {
 	owned := &ownedTx{
-		lifetime: ctx, native: native,
+		dialect: dialect, lifetime: ctx, native: native,
 		savepoints: savepointStack{dialect: dialect},
 	}
 	owned.state.Store(StateActive)

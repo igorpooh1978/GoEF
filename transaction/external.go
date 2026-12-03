@@ -17,9 +17,10 @@ type External struct {
 }
 
 type externalTx struct {
-	mu         sync.Mutex
-	native     NativeCommands
-	savepoints savepointStack
+	readDialect Dialect
+	mu          sync.Mutex
+	native      NativeCommands
+	savepoints  savepointStack
 }
 
 // NewExternal coordinates participation in a native transaction opened by
@@ -126,6 +127,19 @@ func (p *Participant) Scan(ctx context.Context, query string, args []any, dest .
 }
 
 func (p *Participant) withCommands(ctx context.Context, run func(NativeCommands) error) error {
+	return p.withParticipant(ctx, func(native NativeCommands) error {
+		err := run(native)
+		if errors.Is(err, sql.ErrNoRows) {
+			return sql.ErrNoRows
+		}
+		if errors.Is(err, sql.ErrTxDone) {
+			return sql.ErrTxDone
+		}
+		return operationError(err)
+	})
+}
+
+func (p *Participant) withParticipant(ctx context.Context, run func(NativeCommands) error) error {
 	if p == nil || p.enlistment == nil || ctx == nil {
 		return goeferr.NewInvalidState()
 	}
@@ -137,14 +151,7 @@ func (p *Participant) withCommands(ctx context.Context, run func(NativeCommands)
 		if err := ctx.Err(); err != nil {
 			return operationError(err)
 		}
-		err := run(native)
-		if errors.Is(err, sql.ErrNoRows) {
-			return sql.ErrNoRows
-		}
-		if errors.Is(err, sql.ErrTxDone) {
-			return sql.ErrTxDone
-		}
-		return operationError(err)
+		return run(native)
 	})
 }
 

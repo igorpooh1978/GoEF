@@ -1,7 +1,11 @@
 // Package expressions constructs typed symbolic expressions for database queries.
 package expressions
 
-import "time"
+import (
+	"time"
+
+	"github.com/igorpooh1978/GoEF/model"
+)
 
 // GeneratedScalar is the scalar subset accepted by existing generated equality
 // and projection bindings.
@@ -11,7 +15,7 @@ type GeneratedScalar interface {
 
 // Scalar is the set of non-null equality parameter types.
 type Scalar interface {
-	GeneratedScalar | ~float64 | ~[]byte | time.Time
+	GeneratedScalar | ~float64 | ~[]byte | time.Time | model.UUID
 }
 
 // Equality describes one direct field and the type of its non-null parameter.

@@ -4464,7 +4464,7 @@
       ],
       "status": "PARTIAL",
       "deviations": [
-        "The executable slice covers one equality predicate and one mapped relation. It does not claim full LINQ operator families or native UUID, JSONB, array or exact-decimal codecs."
+        "The original equality plan covers one predicate and one relation. LINQ-REL-001 tracks the broader relational selection API."
       ],
       "adr": null,
       "docs": [
@@ -4550,6 +4550,224 @@
       "docs": [
         "docs/architecture/TRANSACTION_ENGINE.md",
         "docs/user/TRANSACTIONS.md"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "LINQ-REL-001",
+      "family": "query",
+      "origin": "GOEF_EXTENSION",
+      "scope": "PORTABLE",
+      "upstream": [
+        {
+          "lockId": "efcore",
+          "repository": "https://github.com/dotnet/efcore",
+          "tag": "v10.0.15",
+          "sha": "b34c0e9d7e768aa808ded44f19e7f871bea6869f",
+          "path": "src/EFCore.Relational/Query/RelationalQueryableMethodTranslatingExpressionVisitor.cs",
+          "symbol": "TranslateJoin",
+          "testPath": "test/EFCore.SqlServer.FunctionalTests/Query/NorthwindJoinQuerySqlServerTest.cs",
+          "testSymbol": "Join_customers_orders_select",
+          "relation": "behavior"
+        },
+        {
+          "lockId": "efcore",
+          "repository": "https://github.com/dotnet/efcore",
+          "tag": "v10.0.15",
+          "sha": "b34c0e9d7e768aa808ded44f19e7f871bea6869f",
+          "path": "src/EFCore.Relational/Storage/RelationalConnection.cs",
+          "symbol": "UseTransaction",
+          "testPath": "test/EFCore.Relational.Specification.Tests/TransactionTestBase.cs",
+          "testSymbol": "UseTransaction_throws_if_different_connection",
+          "relation": "behavior"
+        }
+      ],
+      "contract": "Compose server-side conjunctive predicates, inner joins, ordering and typed projections. Materialize lists or a single result on a provider lease or existing transaction.",
+      "goApi": {
+        "status": "IMPLEMENTED",
+        "description": "queryable.Select with typed columns, List and Fetch terminals, and transaction-bound ListTx and FetchTx."
+      },
+      "wave": "W008",
+      "issues": [
+        40
+      ],
+      "dependencies": [
+        "LINQ-QUERYABLE-001",
+        "QUERY-PARAM-001",
+        "PROVIDER-REUSE-001"
+      ],
+      "providers": {
+        "postgres": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.15"
+          ],
+          "driverVersions": [
+            "pgx v5.13.0"
+          ],
+          "reason": "Scoped live results are recorded in the relational billing evidence. Broader operator and release acceptance are separate.",
+          "evidence": null
+        },
+        "sqlite": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "3.54.1"
+          ],
+          "driverVersions": [
+            "modernc.org/sqlite v1.63.0"
+          ],
+          "reason": "Scoped live results are recorded in the relational billing evidence. Broader operator and release acceptance are separate.",
+          "evidence": null
+        },
+        "mysql": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "8.4.13.1"
+          ],
+          "driverVersions": [
+            "go-sql-driver/mysql v1.10.0"
+          ],
+          "reason": "Scoped live results are recorded in the relational billing evidence. Broader operator and release acceptance are separate.",
+          "evidence": null
+        },
+        "sqlserver": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.0.4325.4"
+          ],
+          "driverVersions": [
+            "go-mssqldb v1.11.0"
+          ],
+          "reason": "Scoped live results are recorded in the relational billing evidence. Broader operator and release acceptance are separate.",
+          "evidence": null
+        }
+      },
+      "scenarios": [
+        "LINQ-REL-001-S01",
+        "LINQ-REL-001-S02",
+        "LINQ-REL-001-S03"
+      ],
+      "tests": [
+        "test/conformance/driverlab/relational_query_test.go#TestRelationalQueryable",
+        "test/conformance/driverlab/relational_types_test.go"
+      ],
+      "status": "PARTIAL",
+      "deviations": [
+        "Comparison and order follow SQL semantics. The verified shape uses equality and direct-column projections."
+      ],
+      "adr": null,
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/user/RELATIONAL_BILLING.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "LINQ-PORTAL-PG-001",
+      "family": "query",
+      "origin": "GOEF_EXTENSION",
+      "scope": "SPECIALIZED",
+      "upstream": [
+        {
+          "lockId": "efcore",
+          "repository": "https://github.com/dotnet/efcore",
+          "tag": "v10.0.15",
+          "sha": "b34c0e9d7e768aa808ded44f19e7f871bea6869f",
+          "path": "src/EFCore.Relational/Query/RelationalQueryableMethodTranslatingExpressionVisitor.cs",
+          "symbol": "TranslateJoin",
+          "testPath": "test/EFCore.SqlServer.FunctionalTests/Query/NorthwindJoinQuerySqlServerTest.cs",
+          "testSymbol": "Join_customers_orders_select",
+          "relation": "behavior"
+        },
+        {
+          "lockId": "efcore",
+          "repository": "https://github.com/dotnet/efcore",
+          "tag": "v10.0.15",
+          "sha": "b34c0e9d7e768aa808ded44f19e7f871bea6869f",
+          "path": "src/EFCore.Relational/Storage/RelationalConnection.cs",
+          "symbol": "UseTransaction",
+          "testPath": "test/EFCore.Relational.Specification.Tests/TransactionTestBase.cs",
+          "testSymbol": "UseTransaction_throws_if_different_connection",
+          "relation": "behavior"
+        }
+      ],
+      "contract": "Run billing and subscription projections, native UUIDv7 and JSONB mappings, and atomic subscription, audit and outbox writes on PostgreSQL 16.15.",
+      "goApi": {
+        "status": "IMPLEMENTED",
+        "description": "queryable.Select with typed columns, List and Fetch terminals, and transaction-bound ListTx and FetchTx."
+      },
+      "wave": "W008",
+      "issues": [
+        40
+      ],
+      "dependencies": [
+        "LINQ-REL-001",
+        "TX-PG-NATIVE-001"
+      ],
+      "providers": {
+        "postgres": {
+          "status": "BLOCKED",
+          "capability": "PROPOSED",
+          "engineVersions": [
+            "16.15"
+          ],
+          "driverVersions": [
+            "pgx v5.13.0"
+          ],
+          "reason": "Scoped live results are recorded in the relational billing evidence. Broader operator and release acceptance are separate.",
+          "evidence": null
+        },
+        "sqlite": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "The portal schema and its pgx transaction fixture target PostgreSQL.",
+          "evidence": null
+        },
+        "mysql": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "The portal schema and its pgx transaction fixture target PostgreSQL.",
+          "evidence": null
+        },
+        "sqlserver": {
+          "status": "NOT_APPLICABLE",
+          "capability": "NOT_APPLICABLE",
+          "engineVersions": [],
+          "driverVersions": [],
+          "reason": "The portal schema and its pgx transaction fixture target PostgreSQL.",
+          "evidence": null
+        }
+      },
+      "scenarios": [
+        "LINQ-PORTAL-PG-001-S01",
+        "LINQ-PORTAL-PG-001-S02",
+        "LINQ-PORTAL-PG-001-S03",
+        "LINQ-PORTAL-PG-001-S04",
+        "LINQ-PORTAL-PG-001-S05",
+        "LINQ-PORTAL-PG-001-S06",
+        "LINQ-PORTAL-PG-001-S07"
+      ],
+      "tests": [
+        "providers/postgres/portal_queryable_integration_test.go#TestPortalPostgresQueryable"
+      ],
+      "status": "PARTIAL",
+      "deviations": [
+        "Comparison and order follow SQL semantics. The verified shape uses equality and direct-column projections."
+      ],
+      "adr": null,
+      "docs": [
+        "docs/architecture/LINQ_QUERYABLE.md",
+        "docs/user/RELATIONAL_BILLING.md",
+        "docs/evidence/W008/RELATIONAL_BILLING.md"
       ],
       "evidence": null
     }

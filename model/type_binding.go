@@ -32,6 +32,8 @@ const (
 	ScalarString  ScalarKind = "string"
 	ScalarBytes   ScalarKind = "bytes"
 	ScalarDecimal ScalarKind = "decimal"
+	ScalarUUID    ScalarKind = "uuid"
+	ScalarJSON    ScalarKind = "json"
 )
 
 // BoundModel contains the physical scalar bindings for one dialect.
@@ -126,8 +128,8 @@ func (e *TypeBindingError) Unwrap() error {
 }
 
 // BindTypes resolves built-in booleans, signed integers, strings, byte slices
-// and [Decimal] fields from Map to one supported dialect. A single pointer
-// layer preserves declared nullability. The Go int type maps to signed 64-bit
+// [UUID], [json.RawMessage] and [Decimal] fields from Map to a supported
+// dialect. A single pointer layer preserves declared nullability. The Go int type maps to signed 64-bit
 // storage. Decimal fields require explicit [DecimalPrecision] facets.
 //
 // String lengths are measured in characters for PostgreSQL and MySQL, in
@@ -233,6 +235,10 @@ func scalarKind(typ reflect.Type) ScalarKind {
 		return ScalarBytes
 	case reflect.TypeFor[Decimal]():
 		return ScalarDecimal
+	case reflect.TypeFor[UUID]():
+		return ScalarUUID
+	case reflect.TypeFor[json.RawMessage]():
+		return ScalarJSON
 	default:
 		return ""
 	}

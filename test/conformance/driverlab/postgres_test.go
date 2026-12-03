@@ -30,8 +30,10 @@ func openPostgresFixture(t testing.TB) fixture {
 		expectedVersion, expectedVersionNum = "17.12", "170012"
 	case "postgres-16":
 		expectedVersion, expectedVersionNum = "16.16", "160016"
+	case "postgres-16.15":
+		expectedVersion, expectedVersionNum = "16.15", "160015"
 	default:
-		t.Fatal("PostgreSQL lab profile must be postgres-19, postgres-18, postgres-17, or postgres-16")
+		t.Fatal("invalid GOEF_DRIVERLAB_PROFILE for PostgreSQL fixture")
 	}
 
 	password := os.Getenv("GOEF_DRIVERLAB_PASSWORD")

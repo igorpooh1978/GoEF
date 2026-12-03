@@ -29,24 +29,42 @@ func (p Plan[Result, Parameter]) FetchSessionNeutral(ctx context.Context, backen
 	return p.fetch(ctx, backend, value, true)
 }
 
-func (p Plan[Result, Parameter]) fetch(ctx context.Context, backend provider.Backend, value Parameter, sessionNeutral bool) (result Result, found bool, err error) {
-	if ctx == nil || isNil(backend) || p.decode == nil {
+func (p Plan[Result, Parameter]) fetch(ctx context.Context, backend provider.Backend, value Parameter, sessionNeutral bool) (Result, bool, error) {
+	var result Result
+	if p.decode == nil {
 		return result, false, goeferr.NewInvalidState()
+	}
+	var found bool
+	args := provider.Bindings{argument(reflect.ValueOf(value), p.command.Slots[0].Kind)}
+	err := executeRead(ctx, backend, p.dialect, p.command, args, sessionNeutral, func(rows provider.Rows) error {
+		var err error
+		result, found, err = readSingle(rows, p.dialect.ID, len(p.command.Columns), p.decode)
+		return err
+	})
+	if err != nil {
+		var zero Result
+		return zero, false, err
+	}
+	return result, found, nil
+}
+
+func executeRead(ctx context.Context, backend provider.Backend, dialect provider.Descriptor, command provider.Command, args provider.Bindings, sessionNeutral bool, consume func(provider.Rows) error) (err error) {
+	if ctx == nil || isNil(backend) {
+		return goeferr.NewInvalidState()
 	}
 	if err := ctx.Err(); err != nil {
 		detail := goeferr.NewCanceled()
 		if err == context.DeadlineExceeded {
 			detail = goeferr.NewDeadlineExceeded()
 		}
-		return result, false, &canceledFetch{error: detail, status: err, cause: context.Cause(ctx)}
+		return &canceledFetch{error: detail, status: err, cause: context.Cause(ctx)}
 	}
-	if backend.Descriptor() != p.dialect {
-		return result, false, goeferr.NewUnsupportedFeature()
+	if backend.Descriptor() != dialect {
+		return goeferr.NewUnsupportedFeature()
 	}
-	args := provider.Bindings{argument(reflect.ValueOf(value), p.command.Slots[0].Kind)}
 	lease, err := backend.Acquire(ctx)
 	if err != nil {
-		return result, false, err
+		return err
 	}
 	var rows provider.Rows
 	dispatched := false
@@ -61,26 +79,22 @@ func (p Plan[Result, Parameter]) fetch(ctx context.Context, backend provider.Bac
 			disposition = provider.Discard
 		}
 		err = errors.Join(err, lease.Release(cleanup, disposition))
-		if err != nil {
-			var zero Result
-			result, found = zero, false
-		}
 	}()
 
 	query := lease.Query
 	if sessionNeutral {
 		capability, ok := lease.(provider.SessionNeutralQuerier)
 		if !ok {
-			return result, false, goeferr.NewUnsupportedFeature()
+			return goeferr.NewUnsupportedFeature()
 		}
 		query = capability.QuerySessionNeutral
 	}
 	dispatched = true
-	rows, err = query(ctx, p.command, args)
+	rows, err = query(ctx, command, args)
 	if err != nil {
-		return result, false, err
+		return err
 	}
-	return readSingle(rows, p.dialect.ID, len(p.command.Columns), p.decode)
+	return consume(rows)
 }
 
 // Match a private caller cause without including its text or exposing its
